@@ -1,0 +1,23 @@
+{
+  "name": "foncham-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio website for Dr. Foncham Paul Babila",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "db:setup": "node --env-file=.env.local scripts/setup-db.mjs"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0",
+    "bcryptjs": "^2.4.3",
+    "jose": "^5.9.6",
+    "next": "^16.5.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "pg": "^8.13.1"
+  }
+}
