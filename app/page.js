@@ -33,7 +33,7 @@ export default async function Home({ searchParams }) {
   const heroStats = stats.filter((x) => x.in_hero);
   const topic = typeof resolvedSearchParams?.topic === 'string' ? resolvedSearchParams.topic : '';
   const phone = (s.contact_phone || '').trim();
-  const links = [['LinkedIn', s.linkedin], ['ORCID', s.orcid], ['ResearchGate', s.researchgate], ['Academia.edu', s.academia]].filter(([, u]) => safeUrl(u));
+  const links = [['LinkedIn', s.linkedin], ['ORCID', s.orcid], ['ResearchGate', s.researchgate], ['Academia.edu', s.academia], ['GoogleScholar.com', s.Google_Scholar]].filter(([, u]) => safeUrl(u));
   const cta = (v, label) => <Link key={v} href={`/?topic=${v}#contact`} className="btn btn-ghost">{label}</Link>;
 
   return (
