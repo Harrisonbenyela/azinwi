@@ -7,13 +7,25 @@ import { mediaUrl, paragraphs } from '@/lib/format';
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({ params }) {
-  try { return { title: (await getActivity(Number(params.id)))?.title || 'Update' }; } catch { return { title: 'Activity' }; }
+  try {
+    const { id } = await params;
+    const activityId = Number(id);
+    if (!Number.isInteger(activityId) || activityId <= 0) return { title: 'Update' };
+    return { title: (await getActivity(activityId))?.title || 'Update' };
+  } catch {
+    return { title: 'Activity' };
+  }
 }
 
 export default async function ActivityPage({ params }) {
-  const a = await getActivity(Number(params.id));
+  const { id } = await params;
+  const activityId = Number(id);
+  if (!Number.isInteger(activityId) || activityId <= 0) notFound();
+
+  const a = await getActivity(activityId);
   if (!a) notFound();
   if (!a.published && !(await getSession())) notFound();
+
   return (
     <article className="container narrow-wide section">
       <Link href="/updates" className="back">← All updates</Link>

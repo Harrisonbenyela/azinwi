@@ -6,7 +6,17 @@ export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Edit update' };
 
 export default async function EditActivity({ params }) {
-  const a = await getActivity(Number(params.id));
+  const { id } = await params;
+  const activityId = Number(id);
+  if (!Number.isInteger(activityId) || activityId <= 0) notFound();
+
+  const a = await getActivity(activityId);
   if (!a) notFound();
-  return (<><h1>Edit update</h1><ActivityForm initial={a} /></>);
+
+  return (
+    <>
+      <h1>Edit update</h1>
+      <ActivityForm initial={a} />
+    </>
+  );
 }

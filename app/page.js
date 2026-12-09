@@ -19,7 +19,7 @@ const Meta = ({ e }) => {
 const Ext = ({ href, children }) => (safeUrl(href) ? <a href={href} target="_blank" rel="noopener noreferrer">{children}</a> : null);
 
 export default async function Home({ searchParams }) {
-  const s = await getSettings();
+  const [s, resolvedSearchParams] = await Promise.all([getSettings(), searchParams]);
   let entries = [], stats = [], pillars = [], news = [], dbError = false;
   try {
     [entries, stats, pillars, news] = await Promise.all([listEntries(), listStats(), listPillars(), listActivities({ limit: 3 })]);
@@ -31,8 +31,8 @@ export default async function Home({ searchParams }) {
   const booklinks = by('booklink'), affiliations = by('affiliation');
   const credGroups = [...new Set(credentials.map((c) => c.group_name || 'Credentials'))];
   const heroStats = stats.filter((x) => x.in_hero);
-  const topic = typeof searchParams?.topic === 'string' ? searchParams.topic : '';
-  const phone = s.contact_phone.trim();
+  const topic = typeof resolvedSearchParams?.topic === 'string' ? resolvedSearchParams.topic : '';
+  const phone = (s.contact_phone || '').trim();
   const links = [['LinkedIn', s.linkedin], ['ORCID', s.orcid], ['ResearchGate', s.researchgate], ['Academia.edu', s.academia]].filter(([, u]) => safeUrl(u));
   const cta = (v, label) => <Link key={v} href={`/?topic=${v}#contact`} className="btn btn-ghost">{label}</Link>;
 
