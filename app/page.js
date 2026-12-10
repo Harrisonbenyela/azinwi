@@ -250,7 +250,7 @@ export default async function Home({ searchParams }) {
 
       {/* ---------- Assignments ---------- */}
       <section id="assignments" className="container section">
-        <h2 className="sec-title"><small>13</small>International assignments</h2>
+        <h2 className="sec-title"><small>13</small>International travel/assignments</h2>
         <p className="center-text">{s.assignments_intro}</p>
         <div className="grid">
           {pipeLines(s.assignments_text).map((g, i) => (
